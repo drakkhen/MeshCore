@@ -418,16 +418,16 @@ bool ST7735Display::i2c_probe(TwoWire& wire, uint8_t addr) {
   #define PIN_TFT_LEDA_CTL_ACTIVE  HIGH
 #endif
 
-// Color scheme
-ColorVal UIColor::window_bkg = ST77XX_WHITE;
-ColorVal UIColor::title_bkg = ST77XX_BLUE;
-ColorVal UIColor::title_txt = ST77XX_WHITE;
-ColorVal UIColor::primary_txt = ST77XX_BLACK;
-ColorVal UIColor::secondary_txt = (18 << 11) | (36 << 5) | 18;  // mid-gray
-ColorVal UIColor::warning_txt = ST77XX_ORANGE;
-ColorVal UIColor::popup_bkg = ST77XX_CYAN;
-ColorVal UIColor::popup_txt = ST77XX_BLACK;
-ColorVal UIColor::corp_blue = 0x001A;
+// Color scheme: "Phosphor", green text on a near-black screen (RGB565)
+ColorVal UIColor::window_bkg = 0x00A1;        // #04140a
+ColorVal UIColor::title_bkg = 0x0A86;         // #0f5132
+ColorVal UIColor::title_txt = 0xD7FC;         // #d6ffe6
+ColorVal UIColor::primary_txt = 0x7FF3;       // #7dff9e
+ColorVal UIColor::secondary_txt = 0x3CCB;     // #3e9a5a
+ColorVal UIColor::warning_txt = 0xFE87;       // #ffd23f
+ColorVal UIColor::popup_bkg = 0x7FF3;         // #7dff9e
+ColorVal UIColor::popup_txt = 0x00A1;         // #04140a
+ColorVal UIColor::corp_blue = 0x3EF0;         // #3ddc84
 
 bool ST7735Display::begin() {
   if (!sprite) {
